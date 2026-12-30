@@ -1,4 +1,4 @@
-//! Aeri Link: a direct, encrypted connection with Aeri on a phone on the same network, for
+//! Catify Link: a direct, encrypted connection with Catify Music on a phone on the same network, for
 //! controlling either from the other, moving the music between the two, and keeping a few
 //! things the same on both (`ledger.rs`). Opt-in: off, nothing here listens, is advertised
 //! or runs.
@@ -8,9 +8,9 @@
 //! command (`cmd`), and to hand the music over (`give`) or have it (`take`). Each counts what
 //! it asks for itself, and is answered by that number. A phone from before that only asks
 //! (`Caps::control`). The app's side of it, what a command does and what's sent, is in
-//! `ui/aerilink.rs`.
+//! `ui/catifylink.rs`.
 //!
-//! What anyone on the network gets to see: that Aeri runs here, and the computer's name
+//! What anyone on the network gets to see: that Catify Music runs here, and the computer's name
 //! and local addresses.
 //! - Pairing is SRP-6a with a 6-digit code shown here, the phone in the server's place. Who
 //!   listens in learns nothing to try codes against, and who guesses has one guess a try,
@@ -60,9 +60,9 @@ const PORT: u16 = 26541;
 const SERVICE: &str = "_catify._tcp.local.";
 const VAULT: &str = "link";
 /// The user name of the pairing's SRP.
-const USER: &[u8] = b"aeri-link";
+const USER: &[u8] = b"catify-link";
 /// What each side sends first: the name, and the version of the handshake and the framing.
-const PREAMBLE: [u8; 5] = *b"AERI\x01";
+const PREAMBLE: [u8; 5] = *b"CTFY\x01";
 
 /// The most bytes in a message, before the other side has proven itself and after.
 const SMALL: usize = 4096;
@@ -1009,7 +1009,7 @@ impl Advert {
             name.pop();
         }
         let txt = advert_says(&shared.id, addresses);
-        let info = mdns_sd::ServiceInfo::new(SERVICE, &name, &format!("aeri-{}.local.", shared.id), "", port, &txt[..]).inspect_err(warn).ok()?;
+        let info = mdns_sd::ServiceInfo::new(SERVICE, &name, &format!("catify-{}.local.", shared.id), "", port, &txt[..]).inspect_err(warn).ok()?;
         advert.0.register(info.enable_addr_auto()).inspect_err(warn).ok()?;
         Some(advert)
     }
@@ -1107,8 +1107,8 @@ async fn turn_away(mut stream: TcpStream) {
 /// Why a connection ended.
 #[derive(Debug, PartialEq)]
 enum End {
-    /// Not Aeri, or not saying what it should.
-    NotAeri,
+    /// Not Catify Music, or not saying what it should.
+    NotCatify,
     /// A message of a size it may not have, or not a JSON object.
     Garbled,
     /// A block that doesn't open.
@@ -1128,7 +1128,7 @@ enum End {
 impl std::fmt::Display for End {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
-            End::NotAeri => f.write_str("not a phone with Catify Music"),
+            End::NotCatify => f.write_str("not a phone with Catify Music"),
             End::Garbled => f.write_str("a message that can't be read"),
             End::Unsealed => f.write_str("a block that doesn't open"),
             End::Silent => f.write_str("no word from the other side"),
@@ -1169,7 +1169,7 @@ async fn serve(stream: TcpStream, shared: Arc<Shared>, trial: OwnedSemaphorePerm
         let mut theirs = [0u8; PREAMBLE.len()];
         read.read_exact(&mut theirs).await?;
         if theirs != PREAMBLE {
-            return Err(End::NotAeri);
+            return Err(End::NotCatify);
         }
         hear_plain(&mut read).await
     })
@@ -1181,7 +1181,7 @@ async fn serve(stream: TcpStream, shared: Arc<Shared>, trial: OwnedSemaphorePerm
             drop(trial);
             talk(link, &shared).await
         }
-        _ => Err(End::NotAeri),
+        _ => Err(End::NotCatify),
     }
 }
 
@@ -1230,7 +1230,7 @@ fn bytes(said: &Said, key: &str, len: std::ops::RangeInclusive<usize>) -> Result
 /// Whether a handshake is of the version that's spoken here. Another may mean something else
 /// by the same fields.
 fn same_version(said: &Said) -> Result<(), End> {
-    if said.get("v").and_then(Value::as_u64) == Some(1) { Ok(()) } else { Err(End::NotAeri) }
+    if said.get("v").and_then(Value::as_u64) == Some(1) { Ok(()) } else { Err(End::NotCatify) }
 }
 
 fn phone_id(said: &Said) -> Result<String, End> {
@@ -1278,7 +1278,7 @@ async fn compute<T: Send + 'static>(shared: &Shared, sum: impl FnOnce() -> T + S
 
 /// The key two devices keep: `srp_key` is what the pairing came to.
 fn pair_key(srp_key: &[u8], phone: &str, desktop: &str) -> [u8; 32] {
-    pair::derive(srp_key, format!("{phone}{desktop}").as_bytes(), b"aeri-link pair")
+    pair::derive(srp_key, format!("{phone}{desktop}").as_bytes(), b"catify-link pair")
 }
 
 async fn pair_phone(first: &Said, read: &mut OwnedReadHalf, write: &mut OwnedWriteHalf, shared: &Shared) -> Result<(), End> {
@@ -1355,7 +1355,7 @@ fn session_keys(pair_key: &[u8], dh: &[u8], phone: &Start, desktop: &Start) -> (
     let mut ikm = [pair_key, dh].concat();
     let salt = [&phone.n[..], &desktop.n].concat();
     let key = |way: &[u8]| pair::derive(&ikm, &salt, &[way, &phone.e, &desktop.e].concat());
-    let keys = (key(b"aeri-link p2d"), key(b"aeri-link d2p"));
+    let keys = (key(b"catify-link p2d"), key(b"catify-link d2p"));
     wipe(&mut ikm);
     keys
 }

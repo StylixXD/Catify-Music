@@ -202,7 +202,7 @@ impl App {
     /// The code a phone pairs by, and how long it's good for. False once it's closed, or a
     /// phone has used it.
     fn pair_phone_dialog(&mut self, ctx: &egui::Context) -> bool {
-        use crate::aerilink::CodeNow;
+        use crate::catifylink::CodeNow;
         use egui::vec2;
         let Some(code) = self.phones.code() else { return false };
         let reached_at = self.phones.reached_at();

@@ -80,7 +80,7 @@ mod tests {
 
     /// An empty folder of its own for the test `name`.
     fn folder(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("aeri-recognized-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("catify-recognized-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir

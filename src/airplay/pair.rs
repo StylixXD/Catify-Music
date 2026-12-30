@@ -7,7 +7,7 @@
 //! An Apple TV set to let only people sharing its home AirPlay to it wants a real pairing,
 //! with a PIN it shows; this doesn't do that.
 //!
-//! Catify Link (`aerilink.rs`) pairs a phone with the same handshake and seals what it sends
+//! Catify Link (`catifylink.rs`) pairs a phone with the same handshake and seals what it sends
 //! the same way, with a user name, a code and keys of its own.
 
 use std::collections::HashMap;

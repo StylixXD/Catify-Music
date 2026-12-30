@@ -783,7 +783,7 @@ impl App {
             Some(Sleep::At(_)) if self.phone_plays() && !self.phone_hears() => {}
             Some(Sleep::At(at)) if at <= std::time::Instant::now() => {
                 self.sleep = None;
-                if self.ask_phone(crate::aerilink::Cmd::Pause { moved: false }) {
+                if self.ask_phone(crate::catifylink::Cmd::Pause { moved: false }) {
                     return;
                 }
                 // Nor does a list still coming in play on when its next songs arrive.
@@ -811,7 +811,7 @@ impl App {
     /// Playing, or paused, whichever it is now: a paired phone's Play and Pause, which may come
     /// late or twice, and the media controls' while one plays.
     pub(super) fn set_playing(&mut self, on: bool) {
-        use crate::aerilink::Cmd;
+        use crate::catifylink::Cmd;
         if self.ask_phone(if on { Cmd::Play } else { Cmd::Pause { moved: false } }) {
             return;
         }
@@ -835,12 +835,12 @@ impl App {
 
     /// Take over the queue a paired phone was playing, from where it was there. The phone has
     /// counted the play for the account already.
-    pub(super) fn take_over(&mut self, g: crate::aerilink::Give) {
+    pub(super) fn take_over(&mut self, g: crate::catifylink::Give) {
         self.note_where_left();
         self.left_from = None;
         self.drop_pending_play();
         self.queue.adopt(g.items, g.index, g.order);
-        self.queue.repeat = super::aerilink::repeat_from(g.repeat);
+        self.queue.repeat = super::catifylink::repeat_from(g.repeat);
         self.ended = false;
         self.recoveries = 0;
         // Another song than the one before, though not a new play: nothing of that one's goes on.
@@ -1917,7 +1917,7 @@ impl App {
         if self.jam.guest() {
             return jam::request(self, crate::jam::Cmd::Skip);
         }
-        if self.ask_phone(crate::aerilink::Cmd::Next) {
+        if self.ask_phone(crate::catifylink::Cmd::Next) {
             return;
         }
         if !self.advance_skipping_hidden() {
@@ -1960,7 +1960,7 @@ impl App {
         if self.jam.guest() {
             return jam::request(self, crate::jam::Cmd::Prev);
         }
-        if self.ask_phone(crate::aerilink::Cmd::Prev) {
+        if self.ask_phone(crate::catifylink::Cmd::Prev) {
             return;
         }
         if !self.is_live() && self.audio.status.position() > Duration::from_secs(3) {
@@ -1977,7 +1977,7 @@ impl App {
             return;
         }
         self.seek_wheel_seeked(at.as_secs_f32());
-        if self.ask_phone(crate::aerilink::Cmd::Seek(at)) {
+        if self.ask_phone(crate::catifylink::Cmd::Seek(at)) {
             return;
         }
         if self.resume_at.is_some() {
@@ -2017,7 +2017,7 @@ impl App {
         if self.jam.guest() {
             return self.toast(crate::tr!("jam-host-only-shuffle"));
         }
-        if self.ask_phone(crate::aerilink::Cmd::Shuffle) {
+        if self.ask_phone(crate::catifylink::Cmd::Shuffle) {
             return;
         }
         // An order of the host's own, which By listener would undo.
@@ -2043,7 +2043,7 @@ impl App {
         let want_shuffled = mode != super::ShuffleState::Off;
         if self.phone_plays() {
             if want_shuffled != self.queue.shuffled() {
-                self.ask_phone(crate::aerilink::Cmd::Shuffle);
+                self.ask_phone(crate::catifylink::Cmd::Shuffle);
             }
             return;
         }

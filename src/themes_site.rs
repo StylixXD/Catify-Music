@@ -436,8 +436,8 @@ mod tests {
 
     #[test]
     fn the_site_has_an_address() {
-        assert_eq!(base_from(None, SITE).as_deref(), Some("https://themes.aerimusic.app"));
-        assert_eq!(theme_link_at("https://themes.aerimusic.app/theme/midnight-drive", SITE, None).as_deref(), Some("midnight-drive"));
+        assert_eq!(base_from(None, SITE).as_deref(), Some("https://themes.example"));
+        assert_eq!(theme_link_at("https://themes.example/theme/midnight-drive", SITE, None).as_deref(), Some("midnight-drive"));
     }
 
     #[test]
@@ -497,7 +497,7 @@ mod tests {
             { "slug": "ytm-rs", "name": "The id the app's own theme had" },
             { "name": "No id" },
             { "slug": "official", "name": "Official", "image": null, "card": "/media/00000000000000000000000000000000.webp", "official": true,
-              "body": { "__creators": ["one", "two"] }, "owner": { "login": "Aeri", "name": "Aeri" } },
+              "body": { "__creators": ["one", "two"] }, "owner": { "login": "Catify", "name": "Catify" } },
             { "slug": "not-official", "image": "/media/11111111111111111111111111111111.png", "card": "/media/00000000000000000000000000000000.webp",
               "body": { "__creators": ["someone else"] }, "owner": { "login": "who" } },
             { "slug": "only-ours", "image": "https://evil.example/x.png", "card": "https://evil.example/y.png", "publishedAt": -1 },
@@ -526,33 +526,33 @@ mod tests {
     #[test]
     fn a_files_version_is_at_the_end_of_its_source() {
         for (source, version) in [
-            ("Catify themes: https://themes.aerimusic.app/theme/midnight-drive v3", 3),
+            ("Catify themes: https://themes.example/theme/midnight-drive v3", 3),
             ("ytm-rs themes: https://old.example/theme/midnight-drive v12", 12),
             ("Catify themes: http://localhost:8787/theme/midnight-drive v1", 1),
-            ("Better Lyrics: someone/midnight 1.4.2 | Catify themes: https://themes.aerimusic.app/theme/midnight-drive v2", 2),
+            ("Better Lyrics: someone/midnight 1.4.2 | Catify themes: https://themes.example/theme/midnight-drive v2", 2),
         ] {
             assert_eq!(version_of(source, "midnight-drive"), Some(version), "{source}");
         }
         for source in [
             "",
-            "Aeri",
+            "Catify",
             "Better Lyrics: someone/midnight-drive 1.4.2",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive v",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive v0",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive v+3",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive v3.1",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive v3 ",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive v3 | mine now",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive v99999999999999999999",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive/ v3",
-            "Catify themes: https://themes.aerimusic.app/x/theme/midnight-drive v3",
+            "Catify themes: https://themes.example/theme/midnight-drive",
+            "Catify themes: https://themes.example/theme/midnight-drive v",
+            "Catify themes: https://themes.example/theme/midnight-drive v0",
+            "Catify themes: https://themes.example/theme/midnight-drive v+3",
+            "Catify themes: https://themes.example/theme/midnight-drive v3.1",
+            "Catify themes: https://themes.example/theme/midnight-drive v3 ",
+            "Catify themes: https://themes.example/theme/midnight-drive v3 | mine now",
+            "Catify themes: https://themes.example/theme/midnight-drive v99999999999999999999",
+            "Catify themes: https://themes.example/theme/midnight-drive/ v3",
+            "Catify themes: https://themes.example/x/theme/midnight-drive v3",
             "Catify themes: https:///theme/midnight-drive v3",
-            "Catify themes: themes.aerimusic.app/theme/midnight-drive v3",
-            "https://themes.aerimusic.app/theme/midnight-drive v3",
+            "Catify themes: themes.example/theme/midnight-drive v3",
+            "https://themes.example/theme/midnight-drive v3",
             // Another theme's.
-            "Catify themes: https://themes.aerimusic.app/theme/midnight v3",
-            "Catify themes: https://themes.aerimusic.app/theme/midnight-drive-2 v3",
+            "Catify themes: https://themes.example/theme/midnight v3",
+            "Catify themes: https://themes.example/theme/midnight-drive-2 v3",
         ] {
             assert_eq!(version_of(source, "midnight-drive"), None, "{source}");
         }

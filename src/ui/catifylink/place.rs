@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 use souvlaki::MediaControlEvent;
 
-use crate::aerilink::{Cmd, Give, cmd_message, probe_message, take_message, watch_message};
+use crate::catifylink::{Cmd, Give, cmd_message, probe_message, take_message, watch_message};
 use crate::audio::{AudioCmd, Elsewhere};
 use crate::jam::is_video_id;
 use crate::model::{Target, Track};

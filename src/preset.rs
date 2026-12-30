@@ -19,7 +19,7 @@ const OLD_DEFAULT_ID: &str = "ytm-rs";
 
 /// The id a theme has now, given that one or a legacy one.
 pub fn current_id(id: &str) -> &str {
-    if id == OLD_DEFAULT_ID || id == "aeri" { "catify" } else { id }
+    if id == OLD_DEFAULT_ID { "catify" } else { id }
 }
 
 /// The themes the app came with until they were only had from the site, by their ids there:
@@ -2646,7 +2646,7 @@ mod tests {
         for id in RETIRED {
             assert!(valid_id(id) && !is_builtin(id) && is_retired(id), "{id}");
         }
-        assert!(["aeri", "classic", "ytm-rs", "midnight-drive", ""].iter().all(|id| !is_retired(id)));
+        assert!(["catify", "classic", "ytm-rs", "midnight-drive", ""].iter().all(|id| !is_retired(id)));
     }
 
     /// The pill's lyrics are read from their file, and are no theme's.
@@ -2803,7 +2803,7 @@ mod tests {
     #[test]
     fn the_apps_own_theme_answers_to_its_old_id() {
         let dir = theme_dir("old-id");
-        assert_eq!((DEFAULT_ID, current_id("ytm-rs"), current_id("aeri"), current_id("classic")), ("apple-tv", "catify", "catify", "classic"));
+        assert_eq!((DEFAULT_ID, current_id("ytm-rs"), current_id("catify"), current_id("classic")), ("apple-tv", "catify", "catify", "classic"));
         assert_eq!(get("ytm-rs").id, "catify"); assert_eq!(get("ytm-rs").name, "Catify Music");
         assert!(is_builtin("ytm-rs") && all().iter().all(|p| p.id != "ytm-rs"));
         assert_eq!(install(&dir, &theme_json("ytm-rs", "Mine")).err(), Some(InstallError::BuiltIn));

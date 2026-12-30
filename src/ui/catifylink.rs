@@ -1,4 +1,4 @@
-//! Aeri Link's side of the app (`crate::aerilink` has the connection): what a paired phone is
+//! Catify Link's side of the app (`crate::catifylink` has the connection): what a paired phone is
 //! told, what its commands do, moving the music between the two (`there.rs` and `place.rs` have
 //! what's on the phone), what's kept the same on both, and its part of Settings › Connections.
 
@@ -12,7 +12,7 @@ use crossbeam_channel::{Receiver, TryRecvError, bounded};
 use egui::Ui;
 use serde_json::{Map, Value, json};
 
-use crate::aerilink::{Ask, BACKLOG, Cmd, CodeNow, Event, Give, Item, Kind, LARGE, Ledger, Link, Marks, NAMED, ORDER, Since, State, There, When, can_share, hash, play_id, saved_sources, valid_artist};
+use crate::catifylink::{Ask, BACKLOG, Cmd, CodeNow, Event, Give, Item, Kind, LARGE, Ledger, Link, Marks, NAMED, ORDER, Since, State, There, When, can_share, hash, play_id, saved_sources, valid_artist};
 use crate::audio::Normalize;
 use crate::model::Track;
 use crate::remote::RepeatMode;
@@ -263,7 +263,7 @@ impl Phones {
         while let Some(wait) = ledger.settle(data_dir).filter(|_| Instant::now() < until) {
             std::thread::sleep(wait.min(Duration::from_millis(50)));
         }
-        crate::aerilink::saved(STORED_IN);
+        crate::catifylink::saved(STORED_IN);
     }
 
     /// One of them plays the music (`App::phone_plays`).
@@ -362,7 +362,7 @@ fn sources_lost(lost: bool, as_saved: bool, had: bool) -> bool {
     lost || (!as_saved && had)
 }
 
-/// Dev hook: YTM_LINK_CODE=<6 digits> has Aeri Link on for this run, and pairs a phone that
+/// Dev hook: YTM_LINK_CODE=<6 digits> has Catify Link on for this run, and pairs a phone that
 /// types that code without a click here, again and again. Only in debug builds.
 #[cfg(debug_assertions)]
 fn fixed_code() -> Option<&'static str> {
@@ -442,7 +442,7 @@ fn songs<'a>(part: impl Iterator<Item = &'a Track>) -> Vec<Value> {
 }
 
 impl App {
-    /// Every frame: Aeri Link runs while it's switched on, a code is good while it's on show,
+    /// Every frame: Catify Link runs while it's switched on, a code is good while it's on show,
     /// and the phones hear of what changed.
     pub(super) fn sync_phones(&mut self, ctx: &egui::Context) {
         let fixed = fixed_code();
@@ -515,7 +515,7 @@ impl App {
         self.tell_state(ctx);
     }
 
-    /// The paired phones, for "Play on". None while Aeri Link is off.
+    /// The paired phones, for "Play on". None while Catify Link is off.
     pub(super) fn phone_places(&self) -> Vec<PhonePlace> {
         // As for a phone that takes over by itself (`give_to_phone`).
         let plays = self.queue.index.is_some() && !self.jam.active();
@@ -680,7 +680,7 @@ impl App {
                     self.phones.connected.push(Phone { serial, id, name, untold: kinds.clone(), kinds, since, done: 0, speed, comes, control, last: None, sounding: Default::default(), asked: 0 });
                     self.phones.due = true;
                     match place {
-                        true if control => self.phones.link.send(serial, &crate::aerilink::watch_message(true)),
+                        true if control => self.phones.link.send(serial, &crate::catifylink::watch_message(true)),
                         // It's an older version of itself.
                         true => self.phone_left(),
                         false => {}
@@ -1550,7 +1550,7 @@ fn sound_values(eq: Eq, no_clip: bool, normalize: Normalize) -> BTreeMap<String,
 fn setting_values((switches, secs): Settings) -> BTreeMap<String, Value> {
     let mut values: BTreeMap<String, Value> = switches.into_iter().map(|(id, on)| (id.to_owned(), if on { "1" } else { "0" }.into())).collect();
     values.insert("crossfade_secs".to_owned(), secs.to_string().into());
-    debug_assert!(values.keys().eq(crate::aerilink::SETTINGS.iter()), "one that's here can't go over, or the other way round");
+    debug_assert!(values.keys().eq(crate::catifylink::SETTINGS.iter()), "one that's here can't go over, or the other way round");
     values
 }
 
@@ -1647,7 +1647,7 @@ fn last_here(seen: u64, now: u64) -> String {
     }
 }
 
-/// Settings › Connections › Aeri on your phone.
+/// Settings › Connections › Catify Music on your phone.
 pub(super) fn settings(app: &mut App, ui: &mut Ui) {
     settings_section(ui, tr!("settings-link-phone"), None, None, |ui| {
         let mut on = app.link_enabled || fixed_code().is_some();
@@ -1746,7 +1746,7 @@ mod tests {
 
     /// Every switch `on`, and a crossfade of `secs` seconds.
     fn settings(on: bool, secs: u32) -> Settings {
-        let mut switches = crate::aerilink::SETTINGS.into_iter().filter(|id| *id != "crossfade_secs").map(|id| (id, on));
+        let mut switches = crate::catifylink::SETTINGS.into_iter().filter(|id| *id != "crossfade_secs").map(|id| (id, on));
         (std::array::from_fn(|_| switches.next().unwrap()), secs)
     }
 
@@ -1905,7 +1905,7 @@ mod tests {
         let mut gains = [0.0; 10];
         gains[0] = 3.5;
         let values = sound_values(Eq { on: true, gains }, false, Normalize::Quiet);
-        assert_eq!(values.keys().map(String::as_str).collect::<Vec<_>>(), crate::aerilink::SOUND);
+        assert_eq!(values.keys().map(String::as_str).collect::<Vec<_>>(), crate::catifylink::SOUND);
         assert_eq!((&values["eq"], &values["eq_no_clip"], &values["normalize"]), (&json!("1"), &json!("0"), &json!("quiet")));
         assert_eq!(values["eq_gains"], "3.5,0,0,0,0,0,0,0,0,0");
         assert_eq!(super::super::parse_gains(values["eq_gains"].as_str().unwrap()), Some(gains));
@@ -1914,7 +1914,7 @@ mod tests {
     #[test]
     fn the_settings_go_over_as_theyre_saved() {
         let values = setting_values(settings(true, 12));
-        assert_eq!(values.keys().map(String::as_str).collect::<Vec<_>>(), crate::aerilink::SETTINGS);
+        assert_eq!(values.keys().map(String::as_str).collect::<Vec<_>>(), crate::catifylink::SETTINGS);
         assert_eq!((&values["gapless"], &values["crossfade_secs"]), (&json!("1"), &json!("12")));
         assert_eq!(setting_values(settings(false, 12))["gapless"], "0");
         // What a settings file may hold is what may go over.

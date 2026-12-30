@@ -136,7 +136,7 @@ fn a_sources_address_is_held_to_whats_typed_in() {
     // Not as it's kept, so its id would be another's.
     assert!(!may("music.example.com") && !may("https://Music.example.com/addon/") && !may(" https://music.example.com/addon"));
     // On this computer, it would be the phone's own.
-    for url in ["http://localhost:8080/", "http://127.0.0.1:8080/", "http://[::1]:8080/", "http://aeri.localhost:1/"] {
+    for url in ["http://localhost:8080/", "http://127.0.0.1:8080/", "http://[::1]:8080/", "http://catify.localhost:1/"] {
         assert!(!may(url), "{url}");
         assert!(crate::sources::on_this_computer(url), "{url}");
     }
@@ -859,7 +859,7 @@ fn whats_saved_goes_to_the_disk_in_order() {
 #[test]
 fn a_phone_that_couldnt_be_forgotten_is_told_of() {
     // Too long a name for a credential store, and no such folder.
-    let dir = std::env::temp_dir().join("aerilink".repeat(100));
+    let dir = std::env::temp_dir().join("catifylink".repeat(100));
     let mut link = Link::default();
     let running = shared(Some(dir), link.event_tx.clone());
     lock(&running.phones).push(pocket(PHONE, [1; 32], false));

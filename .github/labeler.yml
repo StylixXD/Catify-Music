@@ -63,12 +63,12 @@
 "area: integrations":
   - changed-files:
       - any-glob-to-any-file:
-          - "src/{aerilink,deeplink,discord,elsewhere,jam,lastfm,link,listenbrainz,login,notify,open,remote,vault}.rs"
-          - src/aerilink/**
+          - "src/{catifylink,deeplink,discord,elsewhere,jam,lastfm,link,listenbrainz,login,notify,open,remote,vault}.rs"
+          - src/catifylink/**
           - src/scrobble_*.rs
           - src/recognize/**
-          - "src/ui/{account,aerilink,integrations,jam,presence,recognize}.rs"
-          - src/ui/aerilink/**
+          - "src/ui/{account,catifylink,integrations,jam,presence,recognize}.rs"
+          - src/ui/catifylink/**
 
 "area: packaging":
   - changed-files:

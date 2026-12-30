@@ -2602,7 +2602,7 @@ mod tests {
         let mut back = Queue::new(Repeat::Off);
         back.adopt(saved, i, None);
         back.restore_joined(joined);
-        // Nothing has joined since, which is what Aeri Link goes by.
+        // Nothing has joined since, which is what Catify Link goes by.
         assert!(!back.has_added());
         for (i, elsewhere) in [false, false, true, true].into_iter().enumerate() {
             back.index = Some(i);

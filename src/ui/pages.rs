@@ -5476,7 +5476,7 @@ fn settings_connections(app: &mut App, ui: &mut Ui) {
     });
     app.remote_enabled = remote_enabled;
     app.remote_playlists_enabled = remote_playlists_enabled;
-    super::aerilink::settings(app, ui);
+    super::catifylink::settings(app, ui);
 }
 
 /// Settings › Updates.
@@ -6102,7 +6102,7 @@ fn play_on_picker(app: &mut App, ui: &mut Ui) {
 /// "Play on", in `popup` (`opened` this frame): this computer's sound cards, the paired
 /// phones, then speakers on the network. For Settings › Playback and the player bar's button.
 pub(super) fn play_on_menu(app: &mut App, opened: bool, popup: egui::Popup, width: f32) {
-    use super::aerilink::PhoneIs;
+    use super::catifylink::PhoneIs;
     use crate::destination::{self, Destination};
     // Listed when opened, so a device that just connected shows up. Only then: the player
     // bar draws this every frame, and listing asks the system each time.
@@ -6331,8 +6331,8 @@ fn speaker_row(ui: &mut Ui, r: &crate::destination::Receiver, selected: bool, st
 /// A paired phone in "Play on": as the other rows, and on the one picked a check, or a spinner
 /// while the music is on its way there or its connection is lost. Dimmed when it can't be
 /// picked now, with what to do about it under it if it isn't connected.
-fn phone_row(ui: &mut Ui, phone: &super::aerilink::PhonePlace) -> egui::Response {
-    use super::aerilink::PhoneIs;
+fn phone_row(ui: &mut Ui, phone: &super::catifylink::PhonePlace) -> egui::Response {
+    use super::catifylink::PhoneIs;
     let selected = !matches!(phone.is, PhoneIs::NotIt);
     let on = selected || phone.to.is_some();
     let note = match phone.is {

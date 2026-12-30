@@ -6,7 +6,7 @@
 mod ab_loop;
 mod account;
 mod actions;
-mod aerilink;
+mod catifylink;
 mod arrive;
 mod autoscroll;
 mod bar_swipe;
@@ -481,7 +481,7 @@ enum Dialog {
     ConfirmClearHistory,
     /// Clearing Library › Recognized, asked about first.
     ConfirmClearRecognized,
-    /// The code to pair a phone by (Settings › Connections › Aeri on your phone).
+    /// The code to pair a phone by (Settings › Connections › Catify Music on your phone).
     PairPhone,
     /// Adding one of the user's own audio sources (Settings › Playback › Sources), each
     /// asked about first.
@@ -662,8 +662,8 @@ pub struct App {
     remote_enabled: bool,
     /// Separate opt-in allowing remote clients to list and add to editable playlists.
     remote_playlists_enabled: bool,
-    /// Aeri Link, the paired phones' connection. Off until Connections enables it.
-    phones: aerilink::Phones,
+    /// Catify Link, the paired phones' connection. Off until Connections enables it.
+    phones: catifylink::Phones,
     link_enabled: bool,
     /// The Last.fm account scrobbles go to; a sign-in in progress and its outcome.
     lastfm_user: Option<String>,
@@ -1598,7 +1598,7 @@ impl App {
         let remote_enabled = get("remote_enabled").is_some_and(|v| v == "1");
         let remote_playlists_enabled = get("remote_playlists_enabled").is_some_and(|v| v == "1");
         let link_enabled = get("link_enabled").is_some_and(|v| v == "1");
-        let link_stamp = get(crate::aerilink::STAMP).and_then(|v| v.parse().ok()).unwrap_or(0);
+        let link_stamp = get(crate::catifylink::STAMP).and_then(|v| v.parse().ok()).unwrap_or(0);
         let sing_on = get("sing_on").is_some_and(|v| v == "1");
         let sing_model = get("sing_model");
         let app_icon = crate::appicon::load(backend.data_dir());
@@ -1690,7 +1690,7 @@ impl App {
             remote: crate::remote::Remote::new(),
             remote_enabled,
             remote_playlists_enabled,
-            phones: aerilink::Phones::new(link_stamp),
+            phones: catifylink::Phones::new(link_stamp),
             link_enabled,
             lastfm_user: crate::lastfm::user(),
             lastfm_busy: Default::default(),
@@ -3753,7 +3753,7 @@ impl eframe::App for App {
     fn save(&mut self, storage: &mut dyn eframe::Storage) {
         let stamp = self.phones_stamp();
         if stamp > 0 {
-            storage.set_string(crate::aerilink::STAMP, stamp.to_string());
+            storage.set_string(crate::catifylink::STAMP, stamp.to_string());
         }
         self.save_to(storage);
         self.last_saved = std::time::Instant::now();
@@ -4641,10 +4641,10 @@ mod time_tests {
     #[test]
     fn the_saved_theme_goes_by_the_id_it_has_now() {
         let saved = |theme: &'static str| move |k: &str| (k == "theme").then(|| theme.to_owned());
-        assert_eq!(saved_theme(None, &|_| None), "aeri");
-        assert_eq!(saved_theme(None, &saved("ytm-rs")), "aeri");
+        assert_eq!(saved_theme(None, &|_| None), "catify");
+        assert_eq!(saved_theme(None, &saved("ytm-rs")), "catify");
         assert_eq!(saved_theme(None, &saved("lucid")), "lucid");
-        assert_eq!(saved_theme(Some("ytm-rs".into()), &saved("lucid")), "aeri");
+        assert_eq!(saved_theme(Some("ytm-rs".into()), &saved("lucid")), "catify");
         assert_eq!(saved_theme(None, &|k| (k == "default_theme").then(|| "1".to_owned())), "classic");
     }
 
@@ -4653,7 +4653,7 @@ mod time_tests {
         // Drawn as the app's own till it's back, without that being what's saved next.
         let id = saved_theme(None, &|k| (k == "theme").then(|| "lucid".to_owned()));
         assert!(crate::preset::is_retired(&id) && crate::preset::find(&id).is_none());
-        assert_eq!((crate::preset::get(&id).id.as_str(), id.as_str()), ("aeri", "lucid"));
+        assert_eq!((crate::preset::get(&id).id.as_str(), id.as_str()), ("catify", "lucid"));
     }
 
     #[test]

@@ -3156,7 +3156,7 @@ pub fn player_bar(app: &mut App, ui: &mut Ui, now: f64) {
     // the music goes (or is on its way) to them. Not found yet, or let go of while nothing
     // plays, they're only what's picked. A phone that plays, or is about to, comes before both.
     if fold < 1 {
-        use super::aerilink::PhoneIs;
+        use super::catifylink::PhoneIs;
         let phone = app.phone_place();
         let kind = app.destination.kind();
         let mut lit = phone.is_some();
@@ -3274,7 +3274,7 @@ pub fn unmute_id() -> egui::Id {
 
 /// Whether a phone plays the music, so that nothing of its sound is this computer's.
 pub(super) fn on_phone(app: &App) -> bool {
-    use super::aerilink::PhoneIs;
+    use super::catifylink::PhoneIs;
     app.phone_place().is_some_and(|p| matches!(p.is, PhoneIs::Place | PhoneIs::Reconnecting))
 }
 

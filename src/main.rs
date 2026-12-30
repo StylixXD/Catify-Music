@@ -14,7 +14,7 @@ mod raster;
 mod recap;
 mod renderer;
 mod rtss;
-mod aerilink;
+mod catifylink;
 mod airplay;
 mod chromecast;
 mod art;
@@ -836,7 +836,7 @@ mod tests {
 
     #[test]
     fn old_log_names_go_when_there_is_a_new_one() {
-        let before = [("catify-music.log", "last"), ("catify-music.prev.log", "before"), ("aeri.log", "aeri_old"), ("aeri.prev.log", "aeri_older"), ("ytm-rs.log", "old"), ("ytm-rs.prev.log", "older")];
+        let before = [("catify-music.log", "last"), ("catify-music.prev.log", "before"), ("ytm-rs.log", "old"), ("ytm-rs.prev.log", "older")];
         assert_eq!(after_keep_last_log("both", &before), files(&[("catify-music.prev.log", "last")]));
     }
 

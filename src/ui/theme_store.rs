@@ -904,7 +904,7 @@ mod tests {
     #[test]
     fn a_missing_picture_is_asked_for_once_and_only_of_the_site() {
         let (id, image) = ("midnight-drive", "/media/0123456789abcdef0123456789abcdef.webp");
-        let site = "Aeri themes: https://themes.example/theme/midnight-drive v2";
+        let site = "Catify themes: https://themes.example/theme/midnight-drive v2";
         let mut themes = Themes::default();
         // Not looked for beside its file yet.
         assert!(!themes.lacks_picture(id, site));
@@ -913,7 +913,7 @@ mod tests {
         themes.images.insert(id.into(), None);
         assert!(themes.lacks_picture(id, site));
         // Not from the site, or another theme's page there.
-        for source in ["", "Mine", "Aeri themes: https://themes.example/theme/other v2"] {
+        for source in ["", "Mine", "Catify themes: https://themes.example/theme/other v2"] {
             assert!(!themes.lacks_picture(id, source), "{source}");
         }
         // Asked for already, with no answer or none to be had.

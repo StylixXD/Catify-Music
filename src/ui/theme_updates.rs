@@ -375,7 +375,7 @@ mod tests {
 
     /// A theme's file as the site hands it out.
     fn file(id: &str, name: &str, by: &str, version: u64) -> String {
-        serde_json::json!({ "id": id, "name": name, "creators": [by], "source": format!("Aeri themes: https://themes.example/theme/{id} v{version}") }).to_string()
+        serde_json::json!({ "id": id, "name": name, "creators": [by], "source": format!("Catify themes: https://themes.example/theme/{id} v{version}") }).to_string()
     }
 
     fn out(slug: &str, version: u64, by: &str) -> Version {
@@ -395,7 +395,7 @@ mod tests {
     #[test]
     fn a_later_version_by_the_same_maker_is_an_update() {
         let theme = |source: &str, creators: &[&str]| Preset { id: "annie".into(), name: "Annie".into(), source: source.into(), creators: creators.iter().map(|c| (*c).to_owned()).collect(), ..Preset::default() };
-        let v2 = "Aeri themes: https://themes.example/theme/annie v2";
+        let v2 = "Catify themes: https://themes.example/theme/annie v2";
         let found = |p: &Preset, v: Version| newer(&[p], &[out("other", 9, "someone"), v]);
         let mine = theme(v2, &["someone", "else"]);
         assert_eq!(found(&mine, out("annie", 3, "someone")), [Update { slug: "annie".into(), name: "Annie".into(), version: 3, changelog: "New glow".into() }]);
@@ -404,7 +404,7 @@ mod tests {
             assert!(found(&mine, v.clone()).is_empty(), "{v:?}");
         }
         // Not from the site, another theme's page, or by nobody.
-        for p in [theme("Mine", &["someone"]), theme("Aeri themes: https://themes.example/theme/anna v2", &["someone"]), theme(v2, &[])] {
+        for p in [theme("Mine", &["someone"]), theme("Catify themes: https://themes.example/theme/anna v2", &["someone"]), theme(v2, &[])] {
             assert!(found(&p, out("annie", 3, "someone")).is_empty(), "{}", p.source);
         }
     }
@@ -509,7 +509,7 @@ mod tests {
         assert_eq!(missing("burn", Some("sustain")), ["burn", "sustain"]);
         assert_eq!(missing("burn", Some("burn")), ["burn"]);
         assert_eq!(missing("classic", Some("sustain")), ["sustain"]);
-        assert!(missing("aeri", None).is_empty() && missing("midnight-drive", Some("gone")).is_empty());
+        assert!(missing("catify", None).is_empty() && missing("midnight-drive", Some("gone")).is_empty());
 
         let json = file("burn", "Burn", "someone", 1);
         assert!(restore(&dir, "burn", &json, "classic", Some("sustain")).is_none());

@@ -1,4 +1,4 @@
-//! What Aeri Link keeps the same on this computer and a paired phone, and when each of it
+//! What Catify Link keeps the same on this computer and a paired phone, and when each of it
 //! last changed.
 //!
 //! Nothing else in the app notes when the equalizer was changed or a song hidden. So this keeps
@@ -773,7 +773,7 @@ mod tests {
     #[test]
     fn something_unfit_stays_known_however_old_it_is() {
         const OLD: u64 = NOW - 200 * DAY;
-        let dir = std::env::temp_dir().join(format!("ytm-aerilink-unfit-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ytm-catifylink-unfit-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let mut l = Ledger::load(&dir);
         l.walk(Kind::Hidden, &items(&[]), NOW);
@@ -812,7 +812,7 @@ mod tests {
 
     #[test]
     fn with_no_phone_left_the_next_one_starts_anew() {
-        let dir = std::env::temp_dir().join(format!("ytm-aerilink-forget-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ytm-catifylink-forget-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let mut l = Ledger::load(&dir);
         let id = l.id.clone();
@@ -834,7 +834,7 @@ mod tests {
 
     #[test]
     fn sources_saved_over_ones_that_couldnt_be_read_remove_none_of_them() {
-        let dir = std::env::temp_dir().join(format!("ytm-aerilink-lost-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ytm-catifylink-lost-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         drop_saved_sources(&dir).unwrap();
@@ -849,7 +849,7 @@ mod tests {
             told(&l, Kind::Sources)
         };
         at_start(NOW, &[("a", "A"), ("b", "B")]);
-        // The list can't be read. "c" is added by hand, with no phone there, and Aeri starts again.
+        // The list can't be read. "c" is added by hand, with no phone there, and Catify Music starts again.
         drop_saved_sources(&dir).unwrap();
         let lost = at_start(NOW + 1, &[("c", "C")]);
         // After that, what's gone was removed.
@@ -880,7 +880,7 @@ mod tests {
 
     #[test]
     fn it_isnt_saved_before_the_settings_are() {
-        let dir = std::env::temp_dir().join(format!("ytm-aerilink-held-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ytm-catifylink-held-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let mut l = Ledger::load(&dir);
         l.save(&dir);
@@ -1040,7 +1040,7 @@ mod tests {
 
     #[test]
     fn a_file_with_notes_of_themes_keeps_the_rest() {
-        let dir = std::env::temp_dir().join(format!("ytm-aerilink-themes-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ytm-catifylink-themes-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let text = r#"{"v":1,"id":"0123456789abcdef","stamp":3,"themes":{"ink":{"h":"ab","at":5}},"sound":{"eq":{"h":"cd","at":6}},"hidden":{"s:a":{"at":7,"del":true}}}"#;
@@ -1055,7 +1055,7 @@ mod tests {
 
     #[test]
     fn it_comes_back_as_it_was_saved_and_never_with_the_sources() {
-        let dir = std::env::temp_dir().join(format!("ytm-aerilink-ledger-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("ytm-catifylink-ledger-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let mut l = Ledger::load(&dir);
         assert!(super::super::valid_id(&l.id));

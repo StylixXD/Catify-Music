@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use souvlaki::MediaControlEvent;
 
-use crate::aerilink::{Cmd, There};
+use crate::catifylink::{Cmd, There};
 use crate::jam::is_video_id;
 use crate::model::Track;
 use crate::remote::RepeatMode;

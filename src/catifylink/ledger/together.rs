@@ -312,7 +312,7 @@ fn sources_start_anew_once_theyre_shared_again() {
     talk(&mut phone, &mut desk, START, START);
     assert_eq!((phone.ids(Kind::Sources), desk.ids(Kind::Sources)), (vec!["a", "b", "c"], vec!["a", "b", "c"]));
     // Not shared by this computer any more. The phone, which still would, notes what goes there.
-    let dir = std::env::temp_dir().join(format!("ytm-aerilink-unshared-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("ytm-catifylink-unshared-{}", std::process::id()));
     desk.ledger.forget_sources(&dir);
     assert!(!desk.ledger.kinds.contains_key(&Kind::Sources));
     desk.here.get_mut(&Kind::Sources).unwrap().remove("a");

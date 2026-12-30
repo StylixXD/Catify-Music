@@ -3035,7 +3035,7 @@ mod tests {
     #[test]
     fn a_build_without_a_key_leaves_out_the_built_in_proxy_and_nothing_else() {
         // Written out, the built-in address is still the built-in proxy.
-        for server in [None, Some("https://lyrics.aerimusic.app"), Some(" HTTPS://Lyrics.AeriMusic.app:443/ ")] {
+        for server in [None, Some("https://lyrics.example"), Some(" HTTPS://Lyrics.Example:443/ ")] {
             assert!(lyrics_route(server, None, true).proxy.is_some(), "{server:?}");
             // The API only when switched on: a missing key doesn't turn it on.
             for (switch, direct) in [(None, false), (Some("0"), false), (Some("1"), true)] {
@@ -3047,31 +3047,31 @@ mod tests {
     #[test]
     fn only_the_proxys_own_address_is_official() {
         assert_eq!(LYRICS_PROXY_STREAM, format!("{LYRICS_PROXY}v2/lyrics"));
-        for same in [LYRICS_PROXY_STREAM, "https://lyrics.aerimusic.app:443/v2/lyrics", "HTTPS://LYRICS.AERIMUSIC.APP/v2/lyrics"] {
+        for same in [LYRICS_PROXY_STREAM, "https://lyrics.example:443/v2/lyrics", "HTTPS://LYRICS.EXAMPLE/v2/lyrics"] {
             assert!(is_official(same), "{same}");
         }
         for other in [
-            "http://lyrics.aerimusic.app/v2/lyrics",
-            "https://lyrics.aerimusic.app:8443/v2/lyrics",
-            "https://aerimusic.app/v2/lyrics",
-            "https://www.lyrics.aerimusic.app/v2/lyrics",
-            "https://lyrics.aerimusic.app./v2/lyrics",
-            "https://lyrics.aerimusic.app.evil.test/v2/lyrics",
-            "https://evil.test/lyrics.aerimusic.app/v2/lyrics",
-            "https://lyrics.aerimusic.app@evil.test/v2/lyrics",
-            "https://me@lyrics.aerimusic.app/v2/lyrics",
-            "https://me:secret@lyrics.aerimusic.app/v2/lyrics",
-            "https://lyrics.aerimusic.app/v2/lyrics/",
-            "https://lyrics.aerimusic.app/v2/lyrics/more",
-            "https://lyrics.aerimusic.app/V2/lyrics",
-            "https://lyrics.aerimusic.app/invalidate",
-            "https://lyrics.aerimusic.app/",
-            "https://lyrics.aerimusic.app/v2/lyrics?",
-            "https://lyrics.aerimusic.app/v2/lyrics?a=b",
-            "https://lyrics.aerimusic.app/v2/lyrics#a",
+            "http://lyrics.example/v2/lyrics",
+            "https://lyrics.example:8443/v2/lyrics",
+            "https://example.com/v2/lyrics",
+            "https://www.lyrics.example/v2/lyrics",
+            "https://lyrics.example./v2/lyrics",
+            "https://lyrics.example.evil.test/v2/lyrics",
+            "https://evil.test/lyrics.example/v2/lyrics",
+            "https://lyrics.example@evil.test/v2/lyrics",
+            "https://me@lyrics.example/v2/lyrics",
+            "https://me:secret@lyrics.example/v2/lyrics",
+            "https://lyrics.example/v2/lyrics/",
+            "https://lyrics.example/v2/lyrics/more",
+            "https://lyrics.example/V2/lyrics",
+            "https://lyrics.example/invalidate",
+            "https://lyrics.example/",
+            "https://lyrics.example/v2/lyrics?",
+            "https://lyrics.example/v2/lyrics?a=b",
+            "https://lyrics.example/v2/lyrics#a",
             "https://lyrics.api.dacubeking.com/v2/lyrics",
             "http://127.0.0.1:8787/v2/lyrics",
-            "lyrics.aerimusic.app/v2/lyrics",
+            "lyrics.example/v2/lyrics",
             "",
         ] {
             assert!(!is_official(other), "{other}");
@@ -3097,7 +3097,7 @@ mod tests {
         assert!(!format!("{headers:?}").contains(DUMMY_KEY));
         // Without a key, or to the API or another server, none of them go.
         assert!(proxy_headers(LYRICS_PROXY_STREAM, None).is_empty());
-        for other in [format!("{API}v2/lyrics"), "http://127.0.0.1:8787/v2/lyrics".to_owned(), "https://lyrics.aerimusic.app.evil.test/v2/lyrics".to_owned()] {
+        for other in [format!("{API}v2/lyrics"), "http://127.0.0.1:8787/v2/lyrics".to_owned(), "https://lyrics.example.evil.test/v2/lyrics".to_owned()] {
             assert!(proxy_headers(&other, Some(&key)).is_empty(), "{other}");
         }
     }
@@ -3177,7 +3177,7 @@ mod tests {
         let form = [("videoId", "v".to_owned())];
         assert_eq!(client.fetch_stream_proxy(LYRICS_PROXY, false, &form).await.unwrap(), None);
         assert_eq!(alone_asked.lock().unwrap().len(), 1);
-        assert!(alone_asked.lock().unwrap()[0].starts_with("connect lyrics.aerimusic.app:443 "));
+        assert!(alone_asked.lock().unwrap()[0].starts_with("connect lyrics.example:443 "));
 
         *client.proxy_down.lock().unwrap() = None;
         client.key_refused.store(true, Ordering::Relaxed);

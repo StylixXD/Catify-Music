@@ -344,7 +344,7 @@ fn read(data_dir: &Path) -> anyhow::Result<Option<Vec<UserSource>>> {
 /// the list is never there without it.
 fn store(data_dir: &Path, list: &[UserSource], as_saved: bool) -> anyhow::Result<()> {
     if !as_saved {
-        crate::aerilink::drop_saved_sources(data_dir)?;
+        crate::catifylink::drop_saved_sources(data_dir)?;
     }
     crate::vault::set(VAULT, data_dir, &serde_json::to_vec(list)?)
 }
@@ -3772,7 +3772,7 @@ mod tests {
         for as_saved in [true, false] {
             store(&dir, &list[..1], as_saved).unwrap();
             assert_eq!(read(&dir).unwrap().as_deref(), Some(&list[..1]));
-            assert_eq!(crate::aerilink::saved_sources(&dir).is_some(), as_saved);
+            assert_eq!(crate::catifylink::saved_sources(&dir).is_some(), as_saved);
         }
         crate::vault::delete("link-sources", &dir);
         store(&dir, &[], true).unwrap();

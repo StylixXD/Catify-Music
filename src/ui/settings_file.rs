@@ -12,7 +12,6 @@ use super::App;
 /// What a settings file says it is: the app's old name, which older versions look for too.
 const APP: &str = "ytm-rs settings";
 /// What one may say as well.
-const APP_AERI: &str = "Aeri settings";
 const APP_NOW: &str = "Catify Music settings";
 const VERSION: u32 = 1;
 /// No file of preferences comes close; a bigger one isn't read.
@@ -204,7 +203,7 @@ impl App {
 fn from_elsewhere(settings: &mut BTreeMap<String, String>) {
     let kept_the_same = ["hidden_tracks", "hidden_song_titles", "hidden_artists", "eq", "eq_gains", "eq_no_clip", "normalize"];
     if kept_the_same.iter().any(|k| settings.contains_key(*k)) {
-        settings.insert(crate::aerilink::STAMP.to_owned(), crate::aerilink::IMPORTED.to_string());
+        settings.insert(crate::catifylink::STAMP.to_owned(), crate::catifylink::IMPORTED.to_string());
     }
 }
 
@@ -213,7 +212,7 @@ fn from_elsewhere(settings: &mut BTreeMap<String, String>) {
 /// have saved fails the whole file.
 pub fn parse(text: &str) -> Result<BTreeMap<String, String>, Bad> {
     let file: File = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|_| Bad::NotSettings)?;
-    if ![APP, APP_AERI, APP_NOW].contains(&file.app.as_str()) {
+    if ![APP, APP_NOW].contains(&file.app.as_str()) {
         return Err(Bad::NotSettings);
     }
     if file.version > VERSION {
@@ -304,7 +303,7 @@ mod tests {
         let mut settings = parse(text).unwrap();
         assert!(!settings.contains_key("link_stamp"));
         from_elsewhere(&mut settings);
-        assert_eq!(settings["link_stamp"].parse(), Ok(crate::aerilink::IMPORTED));
+        assert_eq!(settings["link_stamp"].parse(), Ok(crate::catifylink::IMPORTED));
         let mut settings = BTreeMap::from([("theme".to_owned(), "midnight".to_owned())]);
         from_elsewhere(&mut settings);
         assert_eq!(settings.len(), 1);
@@ -319,7 +318,7 @@ mod tests {
             assert_eq!(super::super::saved_theme(None, &|k| settings.get(k).cloned()), "catify", "{app}");
         }
         // Written so that older versions take it too.
-        assert!(export(|k| (k == "theme").then(|| "aeri".to_owned())).contains(r#""app": "ytm-rs settings""#));
+        assert!(export(|k| (k == "theme").then(|| "catify".to_owned())).contains(r#""app": "Catify Music settings""#));
     }
 
     #[test]

@@ -17,7 +17,7 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-The production deploy answers only at the custom domain `jam.aerimusic.app` (the `routes` entry in
+The production deploy answers only at the custom domain `catify-music-jam.workers.dev` (the `routes` entry in
 `wrangler.jsonc`). A fork removes or changes that `routes` entry. Without a domain of its own it also sets
 `workers_dev` to `true`, and comes up at `https://ytm-rs-jam.<your-subdomain>.workers.dev`.
 
@@ -30,7 +30,7 @@ cd smoke && cargo run         # end-to-end smoke test against it (JAM_URL overri
 
 ## Metrics
 
-The dashboard is [aerimusic.app/jam/stats](https://aerimusic.app/jam/stats/) (`site/jam/stats/`).
+The dashboard is [catify-music-two.vercel.app/jam/stats](https://catify-music-two.vercel.app/jam/stats/) (`site/jam/stats/`).
 `GET /stats` returns aggregate JSON from a single `Stats` Durable Object: live rooms and
 listeners (and the biggest room), totals (rooms created, joins, guest joins, rooms ended,
 sessions and their average length), all-time peaks, and the last 30 days of rooms, joins
