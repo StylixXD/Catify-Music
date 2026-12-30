@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Catify Music
+GenericName=Music Player
+Comment=Native YouTube Music client
+Exec=catify-music %u
+Icon=catify-music
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=youtube;yt;music;player;catify;catify-music;
+StartupWMClass=catify-music
+MimeType=x-scheme-handler/catify;x-scheme-handler/catify-music;
