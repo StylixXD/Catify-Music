@@ -1,5 +1,5 @@
 //! Links the app is launched with: jam links (`catify://jam/CODE`,
-//! `https://catify-music.vercel.app/jam/?c=CODE`) and YouTube Music or YouTube links
+//! `https://catify-music-two.vercel.app/jam/?c=CODE`) and YouTube Music or YouTube links
 //! (`link::parse`), which take a shared theme's link too (`catify://theme/ID`). The scheme
 //! and address from before the app was renamed (`SCHEMES`, `JAM_PAGES`) work as well.
 //!
@@ -16,7 +16,7 @@ use crate::link::Link;
 /// The app's own URL schemes: its name, and the one it had before.
 pub const SCHEMES: [&str; 2] = ["catify", "catify-music"];
 /// The website's page that share links go to, and where it was before.
-const JAM_PAGES: [&str; 2] = ["catify-music.vercel.app/jam", "stylixxd.github.io/catify-music/jam"];
+const JAM_PAGES: [&str; 2] = ["catify-music-two.vercel.app/jam", "stylixxd.github.io/catify-music/jam"];
 
 /// Whether a link's scheme (any case) is one of the app's own.
 pub fn own_scheme(scheme: &str) -> bool {
@@ -511,10 +511,10 @@ mod tests {
 
     #[test]
     fn share_link() {
-        assert_eq!(crate::jam::share_link("ABC234"), "https://catify-music.vercel.app/jam/?c=ABC234");
-        assert_eq!(parse("https://catify-music.vercel.app/jam/?c=ABC234").as_deref(), Some("ABC234"));
-        assert_eq!(parse("https://catify-music.vercel.app/jam?c=abc234").as_deref(), Some("ABC234"));
-        assert_eq!(parse("https://catify-music.vercel.app/jam/index.html?x=1&c=abc234#top").as_deref(), Some("ABC234"));
+        assert_eq!(crate::jam::share_link("ABC234"), "https://catify-music-two.vercel.app/jam/?c=ABC234");
+        assert_eq!(parse("https://catify-music-two.vercel.app/jam/?c=ABC234").as_deref(), Some("ABC234"));
+        assert_eq!(parse("https://catify-music-two.vercel.app/jam?c=abc234").as_deref(), Some("ABC234"));
+        assert_eq!(parse("https://catify-music-two.vercel.app/jam/index.html?x=1&c=abc234#top").as_deref(), Some("ABC234"));
         assert_eq!(parse("https://stylixxd.github.io/catify-music/jam/?c=ABC234").as_deref(), Some("ABC234"));
         assert_eq!(parse("https://stylixxd.github.io/catify-music/jam?c=abc234").as_deref(), Some("ABC234"));
         assert_eq!(parse("https://stylixxd.github.io/catify-music/jam/index.html?x=1&c=abc234#top").as_deref(), Some("ABC234"));
@@ -537,10 +537,10 @@ mod tests {
             "catify://room/ABC234",
             "catifys://jam/ABC234",
             "https://example.com/ytm-rs/jam/?c=ABC234",
-            "https://catify-music.vercel.app/?c=ABC234",
-            "https://catify-music.vercel.app/jam/",
-            "https://catify-music.vercel.app/ytm-rs/jam/?c=ABC234",
-            "https://catify-music.vercel.app.evil.example/jam/?c=ABC234",
+            "https://catify-music-two.vercel.app/?c=ABC234",
+            "https://catify-music-two.vercel.app/jam/",
+            "https://catify-music-two.vercel.app/ytm-rs/jam/?c=ABC234",
+            "https://catify-music-two.vercel.app.evil.example/jam/?c=ABC234",
             "https://stylixxd.github.io/catify-music/?c=ABC234",
             "https://stylixxd.github.io/catify-music/jam/",
             "--login",
@@ -581,7 +581,7 @@ mod tests {
         let sent = |word: &str| message(&crate::link::parse(word).unwrap(), word);
         // As versions from before the app was renamed know them.
         assert_eq!(sent("catify://jam/abc234"), "ABC234");
-        assert_eq!(sent("https://catify-music.vercel.app/jam/?c=ABC234"), "ABC234");
+        assert_eq!(sent("https://catify-music-two.vercel.app/jam/?c=ABC234"), "ABC234");
         assert_eq!(sent("catify://theme/midnight-drive?from=site"), "ytm-rs://theme/midnight-drive");
         assert_eq!(sent("https://youtu.be/dQw4w9WgXcQ"), "https://youtu.be/dQw4w9WgXcQ");
     }

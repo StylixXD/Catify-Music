@@ -189,7 +189,7 @@ mod tests {
     #[test]
     fn jams() {
         assert_eq!(parse("catify://jam/ABC234"), Some(Link::Jam("ABC234".into())));
-        assert_eq!(parse("join me: https://catify-music.vercel.app/jam/?c=abc234."), Some(Link::Jam("ABC234".into())));
+        assert_eq!(parse("join me: https://catify-music-two.vercel.app/jam/?c=abc234."), Some(Link::Jam("ABC234".into())));
         assert_eq!(parse("ytm-rs://jam/ABC234"), Some(Link::Jam("ABC234".into())));
         assert_eq!(parse("https://stylixxd.github.io/catify-music/jam/?c=abc234"), Some(Link::Jam("ABC234".into())));
     }

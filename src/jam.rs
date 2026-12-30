@@ -31,7 +31,7 @@ pub const CODE_LEN: usize = 6;
 
 /// Link that opens the app (through the website) and joins the room.
 pub fn share_link(code: &str) -> String {
-    format!("https://catify-music.vercel.app/jam/?c={code}")
+    format!("https://catify-music-two.vercel.app/jam/?c={code}")
 }
 
 /// A fresh random room code.

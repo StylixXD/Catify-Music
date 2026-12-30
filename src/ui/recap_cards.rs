@@ -472,7 +472,7 @@ impl<'a> Canvas<'a> {
         self.shapes.push(Shape::mesh(mesh));
     }
 
-    /// "Catify Music · catify-music.vercel.app", small, with its right edge at `pos`'s.
+    /// "Catify Music · catify-music-two.vercel.app", small, with its right edge at `pos`'s.
     pub fn wordmark(&mut self, pos: Pos2, align: Align2, size: f32, pal: &Palette) {
         let name = self.measure("Catify Music", st(size, W::Bold, pal.ink));
         let rest = format!("  ·  {}", SITE);
@@ -484,7 +484,7 @@ impl<'a> Canvas<'a> {
     }
 }
 
-pub const SITE: &str = "catify-music.vercel.app";
+pub const SITE: &str = "catify-music-two.vercel.app";
 
 /// The colors, top and bottom, of a cover there's no picture for.
 fn made_up(seed: &str) -> (Color32, Color32) {

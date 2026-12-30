@@ -22,7 +22,7 @@ const CLIENT_ID: &str = "1577913808691662990";
 pub const APP_NAME: &str = "Youtube Music";
 
 /// The app's icon, from its website: the example song's artwork in Settings' preview.
-pub const ICON: &str = "https://catify-music.vercel.app/icon-192.png";
+pub const ICON: &str = "https://catify-music-two.vercel.app/icon-192.png";
 
 const RETRY: Duration = Duration::from_secs(15);
 
@@ -647,7 +647,7 @@ mod tests {
     fn badge_can_be_the_picked_app_icon() {
         let prefs = Prefs { badge: BadgeShows::AppIcon, ..Prefs::default() };
         let a = serde_json::to_value(activity(&Card::new(&song(), &prefs))).unwrap();
-        assert_eq!(a["assets"]["small_image"], "https://catify-music.vercel.app/badge/vinyl.png?v=2");
+        assert_eq!(a["assets"]["small_image"], "https://catify-music-two.vercel.app/badge/vinyl.png?v=2");
         assert_eq!(a["assets"]["small_text"], APP_NAME);
         // Renamed, it's named that way.
         let c = Card::new(&song(), &Prefs { app_name: "Tunes".into(), ..prefs });
@@ -729,7 +729,7 @@ mod tests {
     fn jam_button_only_in_a_room() {
         let prefs = Prefs { buttons: [Page::Jam, Page::None], ..Prefs::default() };
         assert!(Card::new(&song(), &prefs).buttons.is_empty());
-        let link = "https://catify-music.vercel.app/jam/?c=ABC234";
+        let link = "https://catify-music-two.vercel.app/jam/?c=ABC234";
         let c = Card::new(&Presence { jam: Some(link.into()), ..song() }, &prefs);
         assert_eq!(c.buttons, vec![("Listen together", link.to_owned())]);
     }

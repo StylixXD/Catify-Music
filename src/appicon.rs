@@ -42,7 +42,7 @@ pub static ALL: &[Variant] = &[
 ];
 
 /// Where the website serves the icons' badges (`site/badge`).
-const BADGE_BASE: &str = "https://catify-music.vercel.app/badge/";
+const BADGE_BASE: &str = "https://catify-music-two.vercel.app/badge/";
 /// Discord keeps its copy of a picture by address: raise this whenever a file in
 /// `site/badge` changes.
 const BADGE_VERSION: u32 = 2;
