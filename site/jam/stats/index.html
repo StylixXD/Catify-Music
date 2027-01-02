@@ -1,229 +1,226 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jam stats · Catify Music</title>
-<meta name="description" content="Live numbers from Catify Music Listen together.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0707">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="../../favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="../../styles.css?v=__V__">
-<style>
-  body {
-    min-height: 100vh; min-height: 100svh;
-    background: radial-gradient(90% 50% at 50% 0%, #4a0710 0%, var(--bg) 70%) var(--bg);
-  }
-  .jam-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px var(--gutter); }
-  .jam-top a { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 18px/1 var(--display); letter-spacing: -0.02em; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 32px var(--gutter) 80px; }
-  .head { text-align: center; margin-bottom: 44px; }
-  .head h2 { margin-bottom: 18px; }
-  .live {
-    display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
-    border: 1px solid var(--line-2); background: var(--surface);
-    font: 500 12.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
-  }
-  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(255, 36, 51, 0.6); animation: pulse 2s infinite; }
-  .live.is-off i { background: var(--muted); animation: none; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(255, 36, 51, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 36, 51, 0); } }
-  @media (prefers-reduced-motion: reduce) { .live i { animation: none; } }
-
-  .group-label { margin: 48px 0 0; }
-  .stats { padding: 14px 0 0; }
-  .stat__num small { white-space: nowrap; }
-
-  .chart { margin-top: 56px; }
-  .chart__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 22px; }
-  .chart__head h3 { margin: 0; font: 700 21px/1.2 var(--display); letter-spacing: -0.01em; }
-  .chart__readout { margin: 0; color: var(--ink-2); font: 500 13px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
-  .chart:hover { transform: none; }
-  .bars { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 180px; padding-top: 8px; }
-  .bars::before { content: ""; position: absolute; inset: auto 0 0 0; border-top: 1px solid var(--line-2); }
-  .bar { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; }
-  .bar span {
-    display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0;
-    background: linear-gradient(180deg, var(--red-2), #b3121d);
-    transition: filter 0.2s, opacity 0.2s;
-  }
-  .bar.is-zero span { background: var(--line-2); }
-  .bars:hover .bar span { opacity: 0.45; }
-  .bars .bar:hover span, .bars .bar:focus-visible span { opacity: 1; filter: brightness(1.2); }
-  .axis { display: flex; justify-content: space-between; margin-top: 10px; color: var(--muted); font: 500 12px/1 var(--mono); }
-  .chart details { margin-top: 22px; color: var(--ink-2); font-size: 14px; }
-  .chart summary { cursor: pointer; color: var(--muted); font: 500 12.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
-  .chart table { width: 100%; margin-top: 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .chart th, .chart td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
-  .chart th:first-child, .chart td:first-child { text-align: left; }
-  .chart th { color: var(--muted); font: 500 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
-
-  .foot { margin-top: 28px; text-align: center; color: var(--muted); font-size: 13px; }
-  .err { max-width: 560px; margin: 0 auto 24px; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(255, 77, 77, 0.35); background: rgba(255, 36, 51, 0.08); color: var(--ink-2); text-align: center; font-size: 14px; }
-  [hidden] { display: none !important; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jam stats · Catify Music</title>
+  <meta name="description" content="Live numbers from Catify Music Listen together.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07070b">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=20270102b">
+  <style>
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 36px var(--gutter) 80px; }
+    .head { text-align: center; margin-bottom: 36px; }
+    .head p { max-width: 58ch; margin: 12px auto 0; color: var(--ink-2); }
+    .live { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.06); font: 600 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+    .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .live.is-off i { background: var(--muted); box-shadow: none; }
+    .group-label { margin: 40px 0 12px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .stat { padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+    .stat-num { font: 800 clamp(1.9rem, 3.6vw, 2.7rem)/1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+    .stat-num small { font-size: 0.55em; color: var(--ink-2); margin-left: 4px; }
+    .stat-label { color: var(--ink-2); font-size: 0.92rem; }
+    .chart { margin-top: 40px; padding: 26px; }
+    .chart-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 20px; }
+    .chart-readout { color: var(--ink-2); font: 500 13px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+    .bars { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 180px; padding-top: 8px; }
+    .bars::before { content: ""; position: absolute; inset: auto 0 0 0; border-top: 1px solid rgba(255,255,255,0.14); }
+    .bar { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+    .bar span { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--accent), #f59e0b); transition: opacity 0.2s ease; }
+    .bar.is-zero span { background: rgba(255,255,255,0.12); }
+    .bars:hover .bar span { opacity: 0.4; }
+    .bars .bar:hover span, .bars .bar:focus-visible span { opacity: 1; }
+    .axis { display: flex; justify-content: space-between; margin-top: 10px; color: var(--muted); font: 500 12px/1 var(--mono); }
+    .chart details { margin-top: 22px; color: var(--ink-2); font-size: 14px; }
+    .chart summary { cursor: pointer; color: var(--accent); font: 600 12.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .chart table { width: 100%; margin-top: 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .chart th, .chart td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: right; }
+    .chart th:first-child, .chart td:first-child { text-align: left; }
+    .chart th { color: var(--muted); font: 600 12px/1 var(--mono); text-transform: uppercase; }
+    .foot { margin-top: 24px; text-align: center; color: var(--muted); font-size: 13px; }
+    .err { max-width: 560px; margin: 0 auto 24px; padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(255, 216, 77, 0.35); background: rgba(255, 216, 77, 0.08); color: var(--ink); text-align: center; font-size: 14px; }
+    @media (max-width: 820px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 460px) { .stats-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-<header class="jam-top">
-  <a href="../../" aria-label="Catify Music home"><img src="../../icon-192.png" alt="" width="28" height="28"><span>Catify Music</span></a>
-  <span class="live" id="live"><i aria-hidden="true"></i><span id="live-text">Connecting</span></span>
-</header>
-
-<main class="wrap">
-  <div class="head">
-    <p class="eyebrow">Listen together</p>
-    <h2>Jam stats</h2>
-    <p class="lede">Live numbers from the server behind listening together in Catify Music. Only counts are kept here, never room codes, names or songs.</p>
+  <div class="aurora" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <p class="err" id="err" hidden>Couldn't reach the jam server. Trying again shortly.</p>
-
-  <p class="eyebrow group-label">Right now</p>
-  <section class="stats" aria-label="Right now">
-    <div class="stats__grid">
-      <div class="stat"><span class="stat__num"><b data-k="live.rooms">0</b></span><span class="stat__label">rooms open</span></div>
-      <div class="stat"><span class="stat__num"><b data-k="live.listeners">0</b></span><span class="stat__label">people listening</span></div>
-      <div class="stat"><span class="stat__num"><b data-k="live.largest_room">0</b></span><span class="stat__label">in the biggest room</span></div>
-      <div class="stat"><span class="stat__num"><b data-k="totals.avg_session_min" data-dec="1">0</b><small>min</small></span><span class="stat__label">average jam</span></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../" aria-label="Catify Music home">
+        <svg class="brand-mark" viewBox="0 0 870 790" fill="#ffffff" aria-hidden="true">
+          <path d="M122 234L107 267L93 310L86 346L83 386L70 397L61 412L55 432L51 462L52 506L60 542L72 563L80 571L93 579L105 583L115 584L109 557L104 519L103 451L107 410L114 376L114 363L120 327L126 304L139 269L154 239L172 211L191 187L207 171L217 174L225 174L235 171L279 140L327 117L372 104L416 98L453 98L494 103L526 111L549 119L585 136L638 172L655 174L664 171L677 184L705 220L729 263L746 309L753 338L757 363L757 376L765 418L768 450L767 519L761 562L756 584L775 580L788 573L802 559L810 544L817 520L820 495L820 461L817 437L812 417L805 402L792 388L788 386L785 349L779 317L772 291L758 254L735 211L709 175L685 150L682 138L670 126L644 106L614 87L587 73L558 61L522 50L486 43L458 40L412 40L378 44L337 53L310 62L279 75L253 89L223 109L192 134L187 142L186 149L160 177L145 197ZM709 355L701 358L696 363L693 372L701 410L706 462L704 524L699 559L694 580L694 591L698 598L706 603L726 603L732 600L738 592L746 552L751 501L750 437L747 409L739 366L732 358L726 355ZM147 355L141 357L134 363L128 385L121 435L120 504L124 546L133 591L137 598L142 602L157 604L169 601L175 595L177 590L177 579L172 559L167 523L165 466L169 417L178 371L175 363L170 358L162 355Z"/>
+          <path d="M215 211L208 224L201 245L196 269L193 296L193 332L197 367L204 400L212 425L212 430L199 469L194 500L194 528L196 543L201 564L210 589L195 591L193 594L195 600L340 601L344 597L344 593L341 590L236 590L226 572L219 550L215 522L215 505L219 476L228 445L235 430L221 381L214 330L215 286L219 261L223 251L238 265L256 288L270 309L285 337L268 361L255 391L283 363L311 344L285 295L258 257L248 246L249 245L269 256L298 277L321 297L347 324L400 311L416 309L456 309L483 313L523 325L544 303L574 276L594 261L622 244L624 245L608 263L587 293L560 344L589 364L616 392L607 368L586 337L612 291L630 268L648 251L651 259L656 290L657 328L650 380L636 429L646 455L655 495L656 523L651 553L642 578L635 590L531 590L528 592L527 597L531 601L674 601L677 599L678 594L675 590L661 589L674 547L677 525L677 503L671 465L658 427L665 407L675 360L678 330L678 297L676 276L669 242L662 222L655 211L644 211L633 215L593 236L554 265L518 300L481 291L444 287L396 290L354 300L317 265L276 235L259 225L223 210ZM297 684L330 702L349 709L363 721L387 735L404 741L427 745L452 744L481 736L502 725L522 709L545 700L573 685L553 676L546 675L530 683L511 689L494 704L471 717L449 723L430 724L415 722L399 717L378 705L359 689L340 683L322 674Z"/>
+          <path d="M590 465L572 466L545 471L499 486L490 513L485 537L512 504L578 481ZM281 465L293 481L359 504L386 537L379 506L372 486L351 478L321 470Z"/>
+          <path d="M400 583L402 591L432 619L439 619L471 588L471 582L462 577L410 577L403 579Z"/>
+          <path d="M355 642L352 638L346 638L299 657L296 657L286 649L258 654L271 668L218 690L217 695L220 699L225 699L287 673L348 650L354 646ZM348 617L341 614L263 628L252 615L224 615L236 631L235 634L181 644L176 647L175 651L179 655L184 655L267 638L344 625L347 623Z"/>
+          <path d="M516 641L516 645L523 650L641 697L650 699L654 695L654 692L650 688L600 669L599 667L612 654L584 649L572 657L525 638L519 638ZM523 618L524 623L527 625L598 637L686 655L693 655L696 651L693 645L635 634L635 630L646 615L618 615L608 628L530 614Z"/>
+        </svg>
+        <span>Catify Music</span>
+      </a>
+      <span class="live is-off" id="live"><i aria-hidden="true"></i><span id="live-text">Connecting</span></span>
     </div>
-  </section>
+  </header>
 
-  <p class="eyebrow group-label">All time</p>
-  <section class="stats" aria-label="All time">
-    <div class="stats__grid">
-      <div class="stat"><span class="stat__num"><b data-k="totals.rooms_created">0</b></span><span class="stat__label">rooms created</span></div>
-      <div class="stat"><span class="stat__num"><b data-k="totals.guest_joins">0</b></span><span class="stat__label">guests joined</span></div>
-      <div class="stat"><span class="stat__num"><b data-k="peaks.listeners">0</b></span><span class="stat__label">most listening at once</span></div>
-      <div class="stat"><span class="stat__num"><b data-k="peaks.rooms">0</b></span><span class="stat__label">most rooms at once</span></div>
+  <main class="wrap">
+    <div class="head">
+      <p class="eyebrow">Listen together</p>
+      <h1>Jam <span class="hl">stats</span></h1>
+      <p>Live numbers from the server behind listening together in Catify Music. Only counts are kept here, never room codes, names or songs.</p>
     </div>
-  </section>
 
-  <section class="card chart" aria-labelledby="chart-title">
-    <div class="chart__head">
-      <h3 id="chart-title">Rooms created per day</h3>
-      <p class="chart__readout" id="readout">Last 30 days, UTC</p>
-    </div>
-    <div class="bars" id="bars" role="list" aria-label="Rooms created per day, last 30 days"></div>
-    <div class="axis"><span id="axis-start"></span><span>today</span></div>
-    <details>
-      <summary>Show as table</summary>
-      <table>
-        <thead><tr><th>Day</th><th>Rooms</th><th>Joins</th><th>Peak listening</th></tr></thead>
-        <tbody id="table"></tbody>
-      </table>
-    </details>
-  </section>
+    <p class="err" id="err" hidden>Couldn't reach the jam server. Trying again shortly.</p>
 
-  <p class="foot" id="foot"></p>
-</main>
+    <p class="eyebrow group-label">Right now</p>
+    <section class="stats-grid" aria-label="Right now">
+      <div class="glass stat"><span class="stat-num"><b data-k="live.rooms">0</b></span><span class="stat-label">rooms open</span></div>
+      <div class="glass stat"><span class="stat-num"><b data-k="live.listeners">0</b></span><span class="stat-label">people listening</span></div>
+      <div class="glass stat"><span class="stat-num"><b data-k="live.largest_room">0</b></span><span class="stat-label">in the biggest room</span></div>
+      <div class="glass stat"><span class="stat-num"><b data-k="totals.avg_session_min" data-dec="1">0</b><small>min</small></span><span class="stat-label">average jam</span></div>
+    </section>
 
-<script>
-(function () {
-  var API = 'https://catify-music-jam.workers.dev/stats';
-  var EVERY = 15000, DAYS = 30;
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $ = function (id) { return document.getElementById(id); };
-  var shown = {}, fetchedAt = 0, since = null;
+    <p class="eyebrow group-label">All time</p>
+    <section class="stats-grid" aria-label="All time">
+      <div class="glass stat"><span class="stat-num"><b data-k="totals.rooms_created">0</b></span><span class="stat-label">rooms created</span></div>
+      <div class="glass stat"><span class="stat-num"><b data-k="totals.guest_joins">0</b></span><span class="stat-label">guests joined</span></div>
+      <div class="glass stat"><span class="stat-num"><b data-k="peaks.listeners">0</b></span><span class="stat-label">most listening at once</span></div>
+      <div class="glass stat"><span class="stat-num"><b data-k="peaks.rooms">0</b></span><span class="stat-label">most rooms at once</span></div>
+    </section>
 
-  function get(o, path) { return path.split('.').reduce(function (v, k) { return v == null ? v : v[k]; }, o); }
-  function fmt(n, dec) { return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+    <section class="glass chart" aria-labelledby="chart-title">
+      <div class="chart-head">
+        <h3 id="chart-title">Rooms created per day</h3>
+        <p class="chart-readout" id="readout">Last 30 days, UTC</p>
+      </div>
+      <div class="bars" id="bars" role="list" aria-label="Rooms created per day, last 30 days"></div>
+      <div class="axis"><span id="axis-start"></span><span>today</span></div>
+      <details>
+        <summary>Show as table</summary>
+        <table>
+          <thead><tr><th>Day</th><th>Rooms</th><th>Joins</th><th>Peak listening</th></tr></thead>
+          <tbody id="table"></tbody>
+        </table>
+      </details>
+    </section>
 
-  // Spring toward the new value, like the number tickers on the home page.
-  function animate(el, to, dec) {
-    var key = el.dataset.k, from = shown[key] || 0;
-    shown[key] = to;
-    if (reduced || from === to) { el.textContent = fmt(to, dec); return; }
-    var x = from, v = 0, last = performance.now();
-    (function step(now) {
-      var dt = Math.min(0.032, (now - last) / 1000); last = now;
-      v += (-100 * (x - to) - 20 * v) * dt; x += v * dt;
-      var done = Math.abs(x - to) < 0.02 && Math.abs(v) < 0.02;
-      el.textContent = fmt(done ? to : Math.max(0, dec ? x : Math.round(x)), dec);
-      if (!done) requestAnimationFrame(step);
-    })(last);
-  }
+    <p class="foot" id="foot"></p>
+  </main>
 
-  function dayKey(d) { return d.toISOString().slice(0, 10); }
-  function dayLabel(key) {
-    return new Date(key + 'T00:00:00Z').toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
-  }
-  function plural(n, one) { return fmt(n, 0) + ' ' + one + (n === 1 ? '' : 's'); }
+  <script>
+  (function () {
+    var API = 'https://catify-music-jam.workers.dev/stats';
+    var EVERY = 15000, DAYS = 30;
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var $ = function (id) { return document.getElementById(id); };
+    var shown = {}, fetchedAt = 0, since = null;
 
-  function chart(daily, now) {
-    var byDay = {};
-    daily.forEach(function (d) { byDay[d.day] = d; });
-    var days = [];
-    for (var i = DAYS - 1; i >= 0; i--) {
-      var key = dayKey(new Date(now - i * 864e5));
-      days.push(byDay[key] || { day: key, rooms: 0, joins: 0, peak_listeners: 0 });
+    function get(o, path) { return path.split('.').reduce(function (v, k) { return v == null ? v : v[k]; }, o); }
+    function fmt(n, dec) { return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+
+    function animate(el, to, dec) {
+      var key = el.dataset.k, from = shown[key] || 0;
+      shown[key] = to;
+      if (reduced || from === to) { el.textContent = fmt(to, dec); return; }
+      var x = from, v = 0, last = performance.now();
+      (function step(now) {
+        var dt = Math.min(0.032, (now - last) / 1000); last = now;
+        v += (-100 * (x - to) - 20 * v) * dt; x += v * dt;
+        var done = Math.abs(x - to) < 0.02 && Math.abs(v) < 0.02;
+        el.textContent = fmt(done ? to : Math.max(0, dec ? x : Math.round(x)), dec);
+        if (!done) requestAnimationFrame(step);
+      })(last);
     }
-    var max = Math.max(1, Math.max.apply(null, days.map(function (d) { return d.rooms; })));
-    var bars = $('bars'), readout = $('readout');
-    bars.textContent = '';
-    days.forEach(function (d) {
-      var desc = dayLabel(d.day) + ': ' + plural(d.rooms, 'room') + ', ' + plural(d.joins, 'join') + ', peak ' + fmt(d.peak_listeners, 0) + ' listening';
-      var bar = document.createElement('div');
-      bar.className = 'bar' + (d.rooms ? '' : ' is-zero');
-      bar.tabIndex = 0;
-      bar.setAttribute('role', 'listitem');
-      bar.setAttribute('aria-label', desc);
-      var fill = document.createElement('span');
-      fill.style.height = (d.rooms / max * 100) + '%';
-      bar.appendChild(fill);
-      var show = function () { readout.textContent = desc; };
-      bar.addEventListener('mouseenter', show);
-      bar.addEventListener('focus', show);
-      bars.appendChild(bar);
-    });
-    bars.onmouseleave = function () { readout.textContent = 'Last 30 days, UTC'; };
-    $('axis-start').textContent = dayLabel(days[0].day);
-    $('table').innerHTML = days.slice().reverse().filter(function (d) { return d.rooms || d.joins; }).map(function (d) {
-      return '<tr><td>' + dayLabel(d.day) + '</td><td>' + d.rooms + '</td><td>' + d.joins + '</td><td>' + d.peak_listeners + '</td></tr>';
-    }).join('') || '<tr><td colspan="4">No jams yet.</td></tr>';
-  }
 
-  function ago(ms) {
-    var s = Math.round(ms / 1000);
-    return s < 5 ? 'just now' : s < 60 ? s + 's ago' : Math.round(s / 60) + 'm ago';
-  }
-  function foot() {
-    if (!fetchedAt) return;
-    var started = since ? 'Counting since ' + new Date(since).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + '. ' : '';
-    $('foot').textContent = started + 'Updated ' + ago(Date.now() - fetchedAt) + ', refreshes every 15 seconds.';
-  }
+    function dayKey(d) { return d.toISOString().slice(0, 10); }
+    function dayLabel(key) {
+      return new Date(key + 'T00:00:00Z').toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    }
+    function plural(n, one) { return fmt(n, 0) + ' ' + one + (n === 1 ? '' : 's'); }
 
-  function load() {
-    fetch(API, { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }).then(function (s) {
-      document.querySelectorAll('[data-k]').forEach(function (el) {
-        animate(el, +get(s, el.dataset.k) || 0, +(el.dataset.dec || 0));
+    function chart(daily, now) {
+      var byDay = {};
+      daily.forEach(function (d) { byDay[d.day] = d; });
+      var days = [];
+      for (var i = DAYS - 1; i >= 0; i--) {
+        var key = dayKey(new Date(now - i * 864e5));
+        days.push(byDay[key] || { day: key, rooms: 0, joins: 0, peak_listeners: 0 });
+      }
+      var max = Math.max(1, Math.max.apply(null, days.map(function (d) { return d.rooms; })));
+      var bars = $('bars'), readout = $('readout');
+      bars.textContent = '';
+      days.forEach(function (d) {
+        var desc = dayLabel(d.day) + ': ' + plural(d.rooms, 'room') + ', ' + plural(d.joins, 'join') + ', peak ' + fmt(d.peak_listeners, 0) + ' listening';
+        var bar = document.createElement('div');
+        bar.className = 'bar' + (d.rooms ? '' : ' is-zero');
+        bar.tabIndex = 0;
+        bar.setAttribute('role', 'listitem');
+        bar.setAttribute('aria-label', desc);
+        var fill = document.createElement('span');
+        fill.style.height = (d.rooms / max * 100) + '%';
+        bar.appendChild(fill);
+        var show = function () { readout.textContent = desc; };
+        bar.addEventListener('mouseenter', show);
+        bar.addEventListener('focus', show);
+        bars.appendChild(bar);
       });
-      chart(s.daily || [], s.now || Date.now());
-      since = s.since; fetchedAt = Date.now();
-      var n = s.live.listeners;
-      $('live').classList.toggle('is-off', !n);
-      $('live-text').textContent = n ? plural(n, 'listener') + ' live' : 'Nobody jamming';
-      $('err').hidden = true;
-      foot();
-    }).catch(function () {
-      $('err').hidden = false;
-      $('live').classList.add('is-off');
-      $('live-text').textContent = 'Offline';
-    });
-  }
+      bars.onmouseleave = function () { readout.textContent = 'Last 30 days, UTC'; };
+      $('axis-start').textContent = dayLabel(days[0].day);
+      $('table').innerHTML = days.slice().reverse().filter(function (d) { return d.rooms || d.joins; }).map(function (d) {
+        return '<tr><td>' + dayLabel(d.day) + '</td><td>' + d.rooms + '</td><td>' + d.joins + '</td><td>' + d.peak_listeners + '</td></tr>';
+      }).join('') || '<tr><td colspan="4">No jams yet.</td></tr>';
+    }
 
-  load();
-  setInterval(function () { if (!document.hidden) load(); }, EVERY);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
-  setInterval(foot, 1000);
-})();
-</script>
+    function ago(ms) {
+      var s = Math.round(ms / 1000);
+      return s < 5 ? 'just now' : s < 60 ? s + 's ago' : Math.round(s / 60) + 'm ago';
+    }
+    function foot() {
+      if (!fetchedAt) return;
+      var started = since ? 'Counting since ' + new Date(since).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) + '. ' : '';
+      $('foot').textContent = started + 'Updated ' + ago(Date.now() - fetchedAt) + ', refreshes every 15 seconds.';
+    }
+
+    function load() {
+      fetch(API, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (s) {
+        document.querySelectorAll('[data-k]').forEach(function (el) {
+          animate(el, +get(s, el.dataset.k) || 0, +(el.dataset.dec || 0));
+        });
+        chart(s.daily || [], s.now || Date.now());
+        since = s.since; fetchedAt = Date.now();
+        var n = s.live.listeners;
+        $('live').classList.toggle('is-off', !n);
+        $('live-text').textContent = n ? plural(n, 'listener') + ' live' : 'Nobody jamming';
+        $('err').hidden = true;
+        foot();
+      }).catch(function () {
+        $('err').hidden = false;
+        $('live').classList.add('is-off');
+        $('live-text').textContent = 'Offline';
+      });
+    }
+
+    load();
+    setInterval(function () { if (!document.hidden) load(); }, EVERY);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+    setInterval(foot, 1000);
+  })();
+  </script>
 </body>
 </html>
